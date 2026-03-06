@@ -19,7 +19,7 @@
         /* Левая часть со скином */
         .left-panel { flex: 1; background: rgba(15, 15, 15, 0.85); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
         .skin-display { width: 100%; height: 80%; display: flex; justify-content: center; align-items: center; }
-        .skin-display img { height: 90%; filter: drop-shadow(0 0 15px rgba(255, 69, 0, 0.3)); }
+        .skin-display img { height: 90%; filter: drop-shadow(0 0 15px rgba(255, 69, 0, 0.3)); border-radius: 8px; }
 
         .buttons { display: flex; flex-direction: column; gap: 8px; width: 180px; margin-bottom: 20px; }
         .btn { background: rgba(40, 40, 40, 0.9); border: none; color: white; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: bold; text-align: left; transition: 0.2s; border-left: 4px solid transparent; }
@@ -31,9 +31,9 @@
         .right-panel { flex: 1.2; background: rgba(15, 15, 15, 0.9); border-radius: 10px; padding: 20px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 10px; }
         .slot { background: rgba(40, 40, 40, 0.5); border-radius: 8px; border: 2px solid transparent; display: flex; justify-content: center; align-items: center; position: relative; transition: 0.3s; }
         .slot:hover { border-color: #ff4500; background: rgba(60, 60, 60, 0.7); }
-        .slot img { width: 75%; height: 75%; object-fit: contain; }
+        .slot img { width: 75%; height: 75%; object-fit: contain; border-radius: 4px; }
         .slot.active { border-color: #ff4500; background: rgba(255, 69, 0, 0.1); }
-        .item-count { position: absolute; bottom: 5px; right: 8px; font-size: 12px; color: #bbb; }
+        .item-count { position: absolute; bottom: 5px; right: 8px; font-size: 12px; color: #bbb; background: rgba(0,0,0,0.6); padding: 2px 5px; border-radius: 4px; }
     </style>
 </head>
 <body>
@@ -48,7 +48,7 @@
     <div class="main-content">
         <div class="left-panel">
             <div class="skin-display">
-                <img id="p-skin" src="https://гта-лого.рф/skins/248.png" alt="skin">
+                <img id="p-skin" src="https://placehold.co/150x300/282828/FFF?text=SKIN" alt="skin">
             </div>
             <div class="buttons">
                 <button class="btn orange">🎒 Использовать</button>
@@ -58,16 +58,16 @@
         </div>
 
         <div class="right-panel" id="grid">
-            </div>
+        </div>
     </div>
 </div>
 
 <script>
-    // Тестовая база данных предметов для проверки визуала
+    // Тестовая база данных предметов с РАБОЧИМИ картинками
     const itemsData = {
-        1: { name: "Золотые часы", img: "https://гта-лого.рф/items/watch.png" }, // Предмет из работы водолаза
-        2: { name: "Аптечка", img: "https://гта-лого.рф/items/medkit.png" },
-        3: { name: "Канистра", img: "https://гта-лого.рф/items/gas.png" }
+        1: { name: "Золотые часы", img: "https://placehold.co/100/282828/FFF?text=Watch" }, 
+        2: { name: "Аптечка", img: "https://placehold.co/100/282828/FFF?text=Medkit" },
+        3: { name: "Канистра", img: "https://placehold.co/100/282828/FFF?text=Gas" }
     };
 
     // Симуляция данных от сервера
@@ -88,7 +88,7 @@
             
             if(item && itemsData[item.id]) {
                 slot.innerHTML = `
-                    <img src="${itemsData[item.id].img}">
+                    <img src="${itemsData[item.id].img}" alt="${itemsData[item.id].name}">
                     <div class="item-count">${item.count}</div>
                 `;
             }
